@@ -1,0 +1,833 @@
+/* ========================================================
+   Certifications Page — Pinterest-Inspired Editorial Deck
+   Matching Portfolio Aesthetic (Fonts, Palette, Motion)
+   ======================================================== */
+
+.certifications-page-viewport {
+  width: 100%;
+  background-color: var(--bg-cream, #F5F3EF);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  user-select: none;
+  font-family: var(--font-sans, 'Plus Jakarta Sans', system-ui, sans-serif);
+  color: var(--text-primary, #0F172A);
+}
+
+/* DECK VIEW: Strict 100%, zero scrolling */
+.certifications-page-viewport.is-deck-view {
+  height: 100%;
+  max-height: 100vh;
+  overflow: hidden;
+  padding-bottom: 0;
+  justify-content: space-between;
+}
+
+/* GRID VIEW: Auto height, scrollable */
+.certifications-page-viewport.is-grid-view {
+  min-height: 100%;
+  height: auto;
+  overflow: visible;
+  padding-bottom: 60px;
+}
+
+/* --------------------------------------------------------
+   Top Header Bar
+   -------------------------------------------------------- */
+.cert-top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(20px, 3vh, 32px) clamp(24px, 5.5vw, 80px) clamp(16px, 2.5vh, 24px);
+  position: relative;
+  z-index: 20;
+}
+
+.cert-header-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.cert-pill-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: clamp(10px, 0.72vw, 11px);
+  font-weight: 750;
+  letter-spacing: 0.8px;
+  color: #D97706;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.cert-main-heading {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif);
+  font-size: clamp(24px, 2.4vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: #0F172A;
+  margin: 2px 0 0 0;
+  line-height: 1.1;
+}
+
+.cert-sub-heading {
+  font-size: clamp(12px, 0.88vw, 13.5px);
+  color: #64748B;
+  margin: 0;
+  max-width: 620px;
+  line-height: 1.4;
+}
+
+.cert-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* "Stack Deck" Button */
+.btn-stack-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #FFFFFF;
+  color: #0F172A;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: clamp(11.5px, 0.8vw, 13px);
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-stack-toggle:hover {
+  background: #0F172A;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+}
+
+/* Return Home Button */
+.btn-back-home {
+  font-size: clamp(11px, 0.8vw, 12.5px);
+  font-weight: 700;
+  padding: 8px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffffff;
+  background-color: #111111;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-back-home:hover {
+  background-color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+}
+
+/* --------------------------------------------------------
+   Main Stage Container
+   -------------------------------------------------------- */
+.cert-stage-container {
+  flex: 1;
+  width: 100%;
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 60px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.is-deck-view .cert-stage-container {
+  min-height: 0;
+  overflow: hidden;
+  padding-bottom: clamp(10px, 2vh, 20px);
+}
+
+/* --------------------------------------------------------
+   STAGE 1: Floating Fanned Deck of Cards
+   -------------------------------------------------------- */
+.deck-stage-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: clamp(10px, 2vh, 30px) 0;
+  cursor: pointer;
+  perspective: 1200px;
+}
+
+.deck-card-stack {
+  position: relative;
+  width: clamp(320px, 28vw, 420px);
+  height: clamp(430px, 54vh, 520px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: deckIdleFloat 5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+@keyframes deckIdleFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(0.6deg);
+  }
+}
+
+.deck-card-stack:hover {
+  animation-play-state: paused;
+}
+
+/* Background cards stacked behind the front card */
+.deck-background-card {
+  position: absolute;
+  inset: 0;
+  background: #FFFFFF;
+  border-radius: 24px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+  transform-origin: bottom center;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.4s ease;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.deck-card-stack:hover .deck-background-card {
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12);
+}
+
+.deck-card-preview-strip {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.7;
+}
+
+.deck-card-preview-title {
+  font-size: 11px;
+  font-weight: 750;
+  color: #475569;
+}
+
+/* Front Cover Card of the Deck */
+.deck-front-card {
+  position: absolute;
+  inset: 0;
+  background: #FFFFFF;
+  border-radius: 24px;
+  border: 1.5px solid rgba(0, 0, 0, 0.09);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.13), 0 4px 12px rgba(0, 0, 0, 0.04);
+  padding: clamp(20px, 3vh, 28px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.deck-card-stack:hover .deck-front-card {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 32px 75px rgba(0, 0, 0, 0.17), 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.deck-front-glow {
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 185, 0, 0.18) 0%, rgba(255, 255, 255, 0) 70%);
+  pointer-events: none;
+}
+
+.deck-front-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.deck-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #FEF3C7;
+  color: #92400E;
+  padding: 4px 10px;
+  border-radius: 14px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+.deck-front-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0284C7;
+  animation: pulseHint 2s infinite ease-in-out;
+}
+
+@keyframes pulseHint {
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+.deck-front-hero {
+  margin: 10px 0 6px;
+}
+
+.deck-front-title {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif);
+  font-size: clamp(26px, 2.5vw, 32px);
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.5px;
+}
+
+.deck-front-desc {
+  font-size: clamp(12px, 0.9vw, 13px);
+  color: #64748B;
+  line-height: 1.45;
+  margin: 0;
+}
+
+/* Badge Cluster: All 8 Issuer Logos arranged in a balanced grid */
+.deck-logo-cluster {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(8px, 1.2vh, 12px);
+  padding: clamp(10px, 1.5vh, 14px);
+  background: #F8FAFC;
+  border-radius: 18px;
+  border: 1px solid #E2E8F0;
+  margin: 10px 0;
+}
+
+.cluster-logo-bubble {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 4px;
+  background: #FFFFFF;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.25s ease;
+  will-change: transform;
+}
+
+.cluster-logo-bubble:hover {
+  transform: translateY(-3px) scale(1.08);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.1);
+}
+
+.cluster-logo-label {
+  font-size: 9.5px;
+  font-weight: 700;
+  color: #475569;
+  margin-top: 5px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.deck-front-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 6px;
+}
+
+.deck-click-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #0F172A;
+  color: #FFFFFF;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 11.5px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
+  transition: transform 0.25s ease;
+}
+
+.deck-card-stack:hover .deck-click-pill {
+  transform: scale(1.05);
+}
+
+/* --------------------------------------------------------
+   STAGE 2: Responsive Grid of Detailed Certification Cards
+   -------------------------------------------------------- */
+.cert-grid-layout {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(12px, 1.4vw, 18px);
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 6px 0 35px;
+}
+
+@media (max-width: 1280px) {
+  .cert-grid-layout {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .cert-grid-layout {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .cert-grid-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Individual Certificate Card (Pinterest Aesthetic - Compact) */
+.cert-item-card {
+  background: #FFFFFF;
+  border-radius: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 3px 14px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.3s ease;
+  will-change: transform, opacity;
+}
+
+.cert-item-card:hover {
+  transform: translateY(-5px) scale(1.01);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.1), 0 2px 6px rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.16);
+}
+
+/* Top Media Image Container with Floating Badge */
+.card-media-wrapper {
+  position: relative;
+  width: 100%;
+  height: clamp(120px, 13.5vh, 142px);
+  background: #F1F5F9;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.card-certificate-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  display: block;
+}
+
+.cert-item-card:hover .card-certificate-image {
+  transform: scale(1.05);
+}
+
+/* Zoom overlay on image hover */
+.card-media-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.card-media-wrapper:hover .card-media-overlay {
+  opacity: 1;
+}
+
+.card-zoom-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 10.5px;
+  font-weight: 750;
+  padding: 5px 12px;
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* Target Flight Badge: Top-Right of Card where logo lands */
+.card-flying-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16), 0 0 0 1px rgba(0, 0, 0, 0.05);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  will-change: transform;
+}
+
+/* Card Body Section */
+.card-body-section {
+  padding: 11px 13px 13px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-category-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 5px;
+}
+
+.card-category-pill {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--card-accent, #0F172A);
+  background: var(--card-accent-bg, rgba(15, 23, 42, 0.06));
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.card-date-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3.5px;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: #64748B;
+}
+
+.card-cert-title {
+  font-size: clamp(12px, 0.88vw, 13px);
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0 0 2px 0;
+  line-height: 1.25;
+}
+
+.card-issuer-name {
+  font-size: 10.5px;
+  font-weight: 650;
+  color: #475569;
+  margin-bottom: 7px;
+}
+
+/* "What I Learned" Section */
+.card-learning-box {
+  background: #F8FAFC;
+  border: 1px solid #EDF2F7;
+  border-radius: 9px;
+  padding: 7px 9px;
+  margin-bottom: 7px;
+}
+
+.card-learning-header {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: #475569;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.card-learning-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3.5px;
+}
+
+.card-learning-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  font-size: 10px;
+  line-height: 1.28;
+  color: #334155;
+}
+
+.learning-check-icon {
+  color: #10B981;
+  flex-shrink: 0;
+  margin-top: 1.5px;
+}
+
+/* Skill Tags */
+.card-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: auto;
+  margin-bottom: 8px;
+}
+
+.card-skill-tag {
+  font-size: 8.5px;
+  font-weight: 600;
+  padding: 1.5px 5.5px;
+  background: #F1F5F9;
+  color: #475569;
+  border-radius: 3px;
+}
+
+/* Actions Row */
+.card-actions-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-top: 7px;
+  border-top: 1px solid #F1F5F9;
+}
+
+.btn-verify-cred {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 750;
+  color: #0284C7;
+  background: #F0F9FF;
+  border: 1px solid #BAE6FD;
+  padding: 3.5px 8px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-verify-cred:hover {
+  background: #0284C7;
+  color: #FFFFFF;
+}
+
+.btn-view-doc {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #475569;
+  background: #F8FAFC;
+  border: 1px solid #E2E8F0;
+  padding: 3.5px 8px;
+  border-radius: 6px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-view-doc:hover {
+  background: #0F172A;
+  color: #FFFFFF;
+}
+
+/* --------------------------------------------------------
+   Lightbox Modal: High-Res Zoomed Certificate
+   -------------------------------------------------------- */
+.cert-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeInModal 0.25s ease;
+}
+
+@keyframes fadeInModal {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.cert-lightbox-content {
+  background: #FFFFFF;
+  border-radius: 20px;
+  max-width: 1040px;
+  width: 100%;
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+  animation: zoomInModal 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes zoomInModal {
+  from { transform: scale(0.92); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.lightbox-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 22px;
+  border-bottom: 1px solid #E2E8F0;
+  background: #FAFAFA;
+}
+
+.lightbox-issuer-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lightbox-title {
+  font-size: clamp(14px, 1.1vw, 17px);
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+}
+
+.lightbox-meta {
+  font-size: 11.5px;
+  color: #64748B;
+  margin: 2px 0 0 0;
+}
+
+.lightbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lightbox-verify-btn,
+.lightbox-raw-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 750;
+  padding: 6px 14px;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.lightbox-verify-btn {
+  background: #0284C7;
+  color: #FFFFFF;
+}
+
+.lightbox-verify-btn:hover {
+  background: #0369A1;
+}
+
+.lightbox-raw-btn {
+  background: #F1F5F9;
+  color: #334155;
+  border: 1px solid #CBD5E1;
+}
+
+.lightbox-raw-btn:hover {
+  background: #0F172A;
+  color: #FFFFFF;
+}
+
+.lightbox-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #F1F5F9;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lightbox-close-btn:hover {
+  background: #0F172A;
+  color: #FFFFFF;
+  transform: rotate(90deg);
+}
+
+.lightbox-image-viewport {
+  flex: 1;
+  overflow: auto;
+  padding: 16px;
+  background: #0F172A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-full-image {
+  max-width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* --------------------------------------------------------
+   Reduced Motion Support
+   -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .deck-card-stack,
+  .deck-front-hint,
+  .cert-item-card,
+  .card-flying-badge,
+  .cluster-logo-bubble {
+    animation: none !important;
+    transition: opacity 0.25s ease !important;
+  }
+}
+

@@ -1,0 +1,159 @@
+/* ========================================================
+   Animated Tagline: Luxury Metallic Shimmer, Living Beacons & Cyber Decrypt
+   ======================================================== */
+
+.hero-tagline-container {
+  font-family: var(--font-tagline, 'Outfit', 'Plus Jakarta Sans', sans-serif);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.7px;
+  color: #7A756D;
+  margin-bottom: 24px;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 7px;
+  user-select: none;
+  width: fit-content;
+}
+
+/* Individual Interactive Role Segment */
+.tagline-segment {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 4px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.25s ease;
+  animation: taglineSegmentFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.tagline-segment:nth-child(1) { animation-delay: 0.1s; }
+.tagline-segment:nth-child(3) { animation-delay: 0.25s; }
+.tagline-segment:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes taglineSegmentFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Continuous Luxury Metallic Light Sweep Shimmer */
+.tagline-segment .segment-text {
+  display: inline-block;
+  background: linear-gradient(
+    110deg,
+    #827e75 0%,
+    #827e75 35%,
+    #111111 48%,
+    #F5B900 50%,
+    #111111 52%,
+    #827e75 65%,
+    #827e75 100%
+  );
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: taglineShimmer 5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  transition: letter-spacing 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.25s ease,
+              filter 0.25s ease;
+}
+
+@keyframes taglineShimmer {
+  0% {
+    background-position: 120% 0;
+  }
+  42%, 100% {
+    background-position: -120% 0;
+  }
+}
+
+/* Hover State: Scramble Decrypt Glow & Lift */
+.tagline-segment:hover {
+  transform: translateY(-2px);
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+.tagline-segment.is-hovered .segment-text {
+  background: var(--segment-accent, #111111);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 2.3px;
+  filter: drop-shadow(0 2px 8px color-mix(in srgb, var(--segment-accent, #111111) 40%, transparent));
+  animation: none;
+}
+
+/* Living Radar Beacon Dot Separators */
+.tagline-beacon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
+  margin: 0 1px;
+}
+
+.beacon-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #F5B900;
+  box-shadow: 0 0 8px rgba(245, 185, 0, 0.7);
+  z-index: 2;
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.beacon-ping {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: rgba(245, 185, 0, 0.45);
+  animation: beaconPulse 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  z-index: 1;
+}
+
+@keyframes beaconPulse {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.9;
+  }
+  70%, 100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.hero-tagline-container:hover .beacon-dot {
+  transform: scale(1.25);
+  box-shadow: 0 0 12px rgba(245, 185, 0, 0.9);
+}
+
+/* Responsive Scaling for Tablets and Mobile Devices */
+@media (max-width: 768px) {
+  .hero-tagline-container {
+    font-size: 10.5px;
+    letter-spacing: 1.6px;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-tagline-container {
+    font-size: 9.5px;
+    letter-spacing: 1.2px;
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+}

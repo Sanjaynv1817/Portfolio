@@ -1,0 +1,173 @@
+[
+  {
+    "id": "redhat-java-ee",
+    "title": "Red Hat Application Development I: Programming in Java EE",
+    "code": "AD183 - RHA (Ver. 7.0)",
+    "issuer": "Red Hat",
+    "issuerShort": "Red Hat",
+    "issuerKey": "redhat",
+    "date": "April 2026",
+    "image": "/certifications/REDHAT_JAVA_EE.png",
+    "rawFile": "/certifications/raw/REDHAT_JAVA_EE.pdf",
+    "credentialUrl": "https://www.credly.com/badges/6a6a3ab1-e6c1-4f38-943e-31920746a906",
+    "badgeColor": "#EE0000",
+    "badgeBg": "rgba(238, 0, 0, 0.08)",
+    "accentGradient": "linear-gradient(135deg, #EE0000 0%, #BA0000 100%)",
+    "category": "Enterprise Backend",
+    "skills": [
+      "Enterprise Java architecture & multi-tier backend system engineering",
+      "Building resilient RESTful web APIs with JAX-RS & JSON serialization",
+      "Persistent data layers & Object-Relational Mapping with JPA and Hibernate"
+    ],
+    "tags": ["Java EE", "JAX-RS", "JPA", "CDI", "Enterprise Backend"]
+  },
+  {
+    "id": "cisco-c-essentials",
+    "title": "C++ Essentials 1: Fundamentals of Programming",
+    "code": "OpenEDG C++ Institute Credential",
+    "issuer": "Cisco Networking Academy",
+    "issuerShort": "Cisco",
+    "issuerKey": "cisco",
+    "date": "December 2025",
+    "image": "/certifications/CISCO_C_ESSESNTIALS.png",
+    "rawFile": "/certifications/raw/CISCO_C_ESSESNTIALS.pdf",
+    "badgeColor": "#005073",
+    "badgeBg": "rgba(0, 80, 115, 0.08)",
+    "accentGradient": "linear-gradient(135deg, #005073 0%, #1BA0D7 100%)",
+    "category": "Systems & Core",
+    "skills": [
+      "Low-level memory management, pointers, and reference arithmetic in C++",
+      "Object-Oriented Programming (OOP): encapsulation, inheritance & polymorphism",
+      "Standard Template Library (STL) data structures, iterators & sorting algorithms"
+    ],
+    "tags": ["C++", "STL", "Memory Management", "OOP", "Systems Programming"]
+  },
+  {
+    "id": "cisco-python-essentials",
+    "title": "Python Essentials 1: Algorithmic Thinking & Foundations",
+    "code": "OpenEDG Python Institute Credential",
+    "issuer": "Cisco Networking Academy",
+    "issuerShort": "Cisco",
+    "issuerKey": "cisco",
+    "date": "September 2025",
+    "image": "/certifications/CISCO_PYTHON_ESSENTIAL.png",
+    "rawFile": "/certifications/raw/CISCO_PYTHON_ESSENTIAL.pdf",
+    "badgeColor": "#3776AB",
+    "badgeBg": "rgba(55, 118, 171, 0.08)",
+    "accentGradient": "linear-gradient(135deg, #3776AB 0%, #FFD43B 100%)",
+    "category": "Scripting & Automation",
+    "skills": [
+      "Algorithmic problem-solving & clean functional decomposition in Python 3",
+      "Pythonic idioms: list comprehensions, lambda expressions, and generators",
+      "Modular package design, robust file stream I/O & exception handling"
+    ],
+    "tags": ["Python 3", "Data Structures", "Automation", "Algorithms"]
+  },
+  {
+    "id": "oracle-java-fundamentals",
+    "title": "Java Fundamentals: Object-Oriented Software Design",
+    "code": "Oracle Academy Award of Completion",
+    "issuer": "Oracle Academy",
+    "issuerShort": "Oracle",
+    "issuerKey": "oracle",
+    "date": "May 2026",
+    "image": "/certifications/ORACLE_JAVA_FUNDAMENTALS.png",
+    "rawFile": "/certifications/raw/ORACLE_JAVA_FUNDAMENTALS.pdf",
+    "badgeColor": "#F80000",
+    "badgeBg": "rgba(248, 0, 0, 0.08)",
+    "accentGradient": "linear-gradient(135deg, #F80000 0%, #C74634 100%)",
+    "category": "Core Software",
+    "skills": [
+      "JVM runtime architecture, execution lifecycle & memory garbage collection",
+      "Advanced OOP design contracts: abstract classes, interfaces & patterns",
+      "Java Collections Framework (List, Map, Set) & algorithmic complexity"
+    ],
+    "tags": ["Java", "OOP Design", "JVM", "Collections", "Oracle"]
+  },
+  {
+    "id": "infosys-artificial-intelligence",
+    "title": "Introduction to Artificial Intelligence & Neural Systems",
+    "code": "Infosys Springboard Verified Credential",
+    "issuer": "Infosys Springboard",
+    "issuerShort": "Infosys",
+    "issuerKey": "infosys",
+    "date": "September 2026",
+    "image": "/certifications/INFOSYS_ARTIFICIAL_INTELLIGENCE.png",
+    "rawFile": "/certifications/raw/INFOSYS_ARTIFICIAL_INTELLIGENCE.pdf",
+    "credentialUrl": "https://verify.onwingspan.com",
+    "badgeColor": "#007CC3",
+    "badgeBg": "rgba(0, 124, 195, 0.08)",
+    "accentGradient": "linear-gradient(135deg, #007CC3 0%, #005A9C 100%)",
+    "category": "Artificial Intelligence",
+    "skills": [
+      "Intelligent agents, heuristic search (A*, minimax) & state-space exploration",
+      "Supervised, unsupervised, and reinforcement machine learning paradigms",
+      "Deep neural networks, backpropagation & gradient optimization"
+    ],
+    "tags": ["Artificial Intelligence", "Machine Learning", "Neural Networks", "Infosys"]
+  },
+  {
+    "id": "nptel-social-network-analysis",
+    "title": "Social Network Analysis: Graph Theory & Data Science",
+    "code": "NPTEL Online Certification (IIT Ropar / MoE)",
+    "issuer": "NPTEL / IIT",
+    "issuerShort": "NPTEL",
+    "issuerKey": "nptel",
+    "date": "October 2025",
+    "image": "/certifications/NPTEL_SOCIAL_NETWORK_ANALYSIS.png",
+    "rawFile": "/certifications/raw/NPTEL_SOCIAL_NETWORK_ANALYSIS.jpeg",
+    "badgeColor": "#D43833",
+    "badgeBg": "rgba(212, 56, 51, 0.08)",
+    "accentGradient": "linear-gradient(135deg, #D43833 0%, #9B1C18 100%)",
+    "category": "Data Science & Graphs",
+    "skills": [
+      "Graph topology, network modeling & spectral matrix representations",
+      "Centrality profiling: Degree, Closeness, Betweenness & PageRank algorithms",
+      "Community detection, Girvan-Newman modularity & information cascades"
+    ],
+    "tags": ["Graph Theory", "Network Science", "Data Analytics", "Algorithms", "NPTEL"]
+  },
+  {
+    "id": "codechef-algorithms",
+    "title": "Algorithmic Problem Solving & Competitive Programming",
+    "code": "CodeChef 500+ Rating Milestone (ID: c0a3861)",
+    "issuer": "CodeChef",
+    "issuerShort": "CodeChef",
+    "issuerKey": "codechef",
+    "date": "April 2026",
+    "image": "/certifications/CODE_CHEF_ALGORITHMS.png",
+    "rawFile": "/certifications/raw/CODE_CHEF_ALGORITHMS.pdf",
+    "credentialUrl": "https://www.codechef.com/certificates/verify",
+    "badgeColor": "#5B4638",
+    "badgeBg": "rgba(91, 70, 56, 0.08)",
+    "accentGradient": "linear-gradient(135deg, #5B4638 0%, #8B6F58 100%)",
+    "category": "Competitive Programming",
+    "skills": [
+      "Time & space complexity optimization under strict millisecond execution limits",
+      "Divide-and-conquer, greedy heuristics & dynamic programming formulations",
+      "Monotonic binary search, two-pointer techniques & invariant verification"
+    ],
+    "tags": ["Algorithms", "Competitive Programming", "CodeChef", "Data Structures"]
+  },
+  {
+    "id": "sih-internal-hackathon",
+    "title": "Smart India Hackathon: Internal Hackathon Finalist",
+    "code": "SIH 2026 Institutional Selection",
+    "issuer": "Smart India Hackathon (MoE & AICTE)",
+    "issuerShort": "SIH",
+    "issuerKey": "sih",
+    "date": "2026",
+    "image": "/certifications/SIH_INTERNAL_HACKATHON.png",
+    "rawFile": "/certifications/raw/SIH_INTERNAL_HACKATHON.jpeg",
+    "badgeColor": "#E9712B",
+    "badgeBg": "rgba(233, 113, 43, 0.08)",
+    "accentGradient": "linear-gradient(135deg, #E9712B 0%, #00A651 100%)",
+    "category": "Hackathon & Innovation",
+    "skills": [
+      "Rapid end-to-end full-stack MVP prototyping under 24-hour sprint limits",
+      "Scalable solution architecture for national governance challenge statements",
+      "Agile team collaboration, git workflows & rapid REST API integration"
+    ],
+    "tags": ["Hackathon", "Full-Stack", "Rapid Prototyping", "Innovation", "SIH"]
+  }
+]

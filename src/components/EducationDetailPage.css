@@ -1,0 +1,403 @@
+/* ========================================================
+   EducationDetailPage.css
+   Exact replica of reference design layout:
+   - Warm ivory background (#F5F3EF)
+   - Large cream-colored top information container with subtle border
+   - Rounded corners (24px)
+   - Large elegant serif heading
+   - Small uppercase orange/golden section labels with golden underline
+   - Modern sans-serif body typography
+   - Highlights with circular check icons
+   - Minimalist layout with generous whitespace
+   ======================================================== */
+
+.edu-detail-viewport {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--bg-cream, #F5F3EF);
+  color: #111827;
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  box-sizing: border-box;
+  position: relative;
+  overflow-x: hidden;
+  padding-bottom: 60px;
+}
+
+/* --------------------------------------------------------
+   Top Action Navigation Bar
+   -------------------------------------------------------- */
+.edu-top-action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: clamp(12px, 2vh, 20px) clamp(20px, 3.5vw, 40px) 0;
+  box-sizing: border-box;
+  gap: 16px;
+}
+
+.btn-return-journey {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #0F172A;
+  color: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.btn-return-journey:hover {
+  background-color: #000000;
+  transform: translateX(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+}
+
+.return-arrow-icon {
+  transition: transform 0.2s ease;
+}
+
+.btn-return-journey:hover .return-arrow-icon {
+  transform: translateX(-3px);
+}
+
+/* Milestone Switcher Pills */
+.edu-stage-switcher {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(0, 0, 0, 0.04);
+  padding: 3px;
+  border-radius: 18px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.edu-stage-btn {
+  background: transparent;
+  border: none;
+  border-radius: 14px;
+  padding: 5px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748B;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.edu-stage-btn:hover {
+  color: #0F172A;
+}
+
+.edu-stage-btn.is-active {
+  background-color: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* --------------------------------------------------------
+   Main Centered Content Wrapper
+   -------------------------------------------------------- */
+.edu-detail-content-wrap {
+  width: 100%;
+  max-width: 940px;
+  margin: 0 auto;
+  padding: clamp(16px, 2.5vh, 28px) clamp(20px, 3.5vw, 40px) 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --------------------------------------------------------
+   TOP HERO CONTAINER (Cream-Colored Rounded Box)
+   -------------------------------------------------------- */
+.edu-hero-container {
+  background-color: #FAF7F2;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 24px;
+  padding: clamp(26px, 4vh, 40px) clamp(26px, 4vw, 44px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.025);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: box-shadow 0.3s ease;
+}
+
+.edu-hero-container:hover {
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.04);
+}
+
+.edu-hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #EA580C;
+  margin-bottom: 8px;
+}
+
+.dot-sep {
+  opacity: 0.6;
+}
+
+.edu-hero-title {
+  font-family: var(--font-serif, "Playfair Display", Georgia, serif);
+  font-size: clamp(30px, 3.8vw, 44px);
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.4px;
+  line-height: 1.15;
+  margin: 0 0 6px 0;
+}
+
+.edu-hero-institution {
+  font-size: clamp(14px, 1.15vw, 16px);
+  color: #475569;
+  font-weight: 500;
+  margin: 0 0 14px 0;
+  line-height: 1.4;
+}
+
+.edu-location-tag {
+  color: #64748B;
+  font-weight: 450;
+}
+
+.edu-hero-badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.edu-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #FFF7ED;
+  color: #EA580C;
+  border: 1px solid #FFEDD5;
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  font-weight: 750;
+  letter-spacing: 0.2px;
+}
+
+.badge-icon {
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------
+   Editorial Sections (About, Highlights, Focus, Score)
+   -------------------------------------------------------- */
+.edu-content-section {
+  margin-top: clamp(28px, 3.8vh, 42px);
+  display: flex;
+  flex-direction: column;
+}
+
+.edu-section-header {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.edu-section-title {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: #0F172A;
+  margin: 0;
+}
+
+.edu-section-line {
+  width: 36px;
+  height: 2px;
+  background-color: #E6A900;
+  margin-top: 5px;
+  border-radius: 2px;
+}
+
+.edu-about-text {
+  font-size: clamp(14px, 1.1vw, 15.5px);
+  line-height: 1.75;
+  color: #475569;
+  max-width: 780px;
+  margin: 0;
+  letter-spacing: 0.1px;
+}
+
+/* --------------------------------------------------------
+   Highlights List with Circular Check Icons
+   -------------------------------------------------------- */
+.edu-highlights-list {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 4px;
+}
+
+.edu-highlight-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.edu-check-icon {
+  color: #EA580C;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.edu-highlight-text {
+  font-size: clamp(13.5px, 1.05vw, 15px);
+  color: #334155;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------
+   Academic Focus (Degree) Chips Grid
+   -------------------------------------------------------- */
+.edu-focus-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+  max-width: 800px;
+}
+
+.edu-focus-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.09);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #1E293B;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+  transition: all 0.2s ease;
+}
+
+.edu-focus-chip:hover {
+  border-color: rgba(0, 0, 0, 0.2);
+  transform: translateY(-1px);
+}
+
+.focus-chip-icon {
+  color: #2563EB;
+}
+
+/* --------------------------------------------------------
+   Score & Academic Details Grid
+   -------------------------------------------------------- */
+.edu-score-headline {
+  font-size: clamp(16px, 1.35vw, 19px);
+  font-weight: 800;
+  color: #0F172A;
+  margin-top: 4px;
+  letter-spacing: -0.2px;
+}
+
+.edu-details-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.edu-detail-item {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  padding: 10px 14px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+.edu-detail-label {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.edu-detail-val {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #0F172A;
+  line-height: 1.3;
+}
+
+/* --------------------------------------------------------
+   Dynamic Accent Variants (School: Orange, PU: Cyan, Degree: Blue, Vision: Lime)
+   -------------------------------------------------------- */
+.accent-orange .edu-hero-label { color: #EA580C; }
+.accent-orange .edu-hero-badge { background-color: #FFF7ED; color: #EA580C; border-color: #FFEDD5; }
+.accent-orange .edu-check-icon { color: #EA580C; }
+
+.accent-cyan .edu-hero-label { color: #0891B2; }
+.accent-cyan .edu-hero-badge { background-color: #ECFEFF; color: #0891B2; border-color: #CFFAFE; }
+.accent-cyan .edu-check-icon { color: #0891B2; }
+
+.accent-blue .edu-hero-label { color: #2563EB; }
+.accent-blue .edu-hero-badge { background-color: #EFF6FF; color: #2563EB; border-color: #DBEAFE; }
+.accent-blue .edu-check-icon { color: #2563EB; }
+
+.accent-lime .edu-hero-label { color: #65A30D; }
+.accent-lime .edu-hero-badge { background-color: #F7FEE7; color: #65A30D; border-color: #ECFCCB; }
+.accent-lime .edu-check-icon { color: #65A30D; }
+.accent-lime .focus-chip-icon { color: #65A30D; }
+
+.accent-purple .edu-hero-label { color: #8B5CF6; }
+.accent-purple .edu-hero-badge { background-color: #F5F3FF; color: #7C3AED; border-color: #DDD6FE; }
+.accent-purple .edu-check-icon { color: #8B5CF6; }
+.accent-purple .focus-chip-icon { color: #8B5CF6; }
+
+/* --------------------------------------------------------
+   Responsive Behavior for Mobile & Tablet (< 768px)
+   -------------------------------------------------------- */
+@media (max-width: 767px) {
+  .edu-top-action-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .edu-stage-switcher {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .edu-stage-btn {
+    flex: 1;
+    text-align: center;
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .edu-hero-container {
+    padding: 22px 20px;
+    border-radius: 18px;
+  }
+
+  .edu-details-grid {
+    grid-template-columns: 1fr;
+  }
+}

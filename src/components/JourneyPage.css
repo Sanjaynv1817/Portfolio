@@ -1,0 +1,755 @@
+/* ========================================================
+   AboutPage.css — Horizontal Timeline Infographic
+   Design Specifications:
+   - Background matching Home Page (var(--bg-cream, #F5F3EF))
+   - Centered Heading at the top
+   - Thin Horizontal Timeline with 6 alternating milestones
+   - Milestones 1, 3, 5: Above the timeline (Animate UP)
+   - Milestones 2, 4, 6: Below the timeline (Animate DOWN)
+   - Six elegant accent colors: Orange, Cyan, Blue, Pink, Purple, Lime Green
+   - Interactive Click-Based Animations:
+     * Duration: 600ms
+     * Easing: cubic-bezier(0.22, 1, 0.36, 1)
+     * Upward & downward transform movement with subtle settle
+     * Smooth scaling and prominent active border on clicked node
+   - Zero vertical / horizontal scroll on desktop (Target: 1600x900)
+   - Responsive compact vertical timeline on mobile/tablet
+   ======================================================== */
+
+.about-page-viewport {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  background-color: var(--bg-cream, #F5F3EF);
+  color: #111827;
+  font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+  position: relative;
+  overflow: hidden; /* Strict: Zero scrolling on desktop */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(2px, 0.6vh, 8px) clamp(16px, 2.5vw, 40px) clamp(4px, 0.8vh, 10px);
+  box-sizing: border-box;
+  animation: pageFadeIn 0.3s ease-out forwards;
+}
+
+@keyframes pageFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* --------------------------------------------------------
+   Top Centered Header Block
+   -------------------------------------------------------- */
+.about-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  width: 100%;
+  max-width: 1540px;
+  margin: 0 auto clamp(2px, 0.5vh, 6px);
+  flex-shrink: 0;
+}
+
+.about-header-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin: 0 auto;
+}
+
+.about-pill-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: rgba(0, 0, 0, 0.04);
+  color: #475569;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  font-size: clamp(8.5px, 0.65vw, 9.5px);
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+  padding: 2px 10px;
+  border-radius: 12px;
+  margin-bottom: 2px;
+}
+
+.about-main-heading {
+  font-family: var(--font-serif, "Playfair Display", Georgia, serif);
+  font-size: clamp(20px, 2vw, 26px);
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+  letter-spacing: -0.3px;
+  line-height: 1.1;
+}
+
+.about-sub-heading {
+  font-size: clamp(10.5px, 0.8vw, 12px);
+  font-weight: 450;
+  color: #64748B;
+  line-height: 1.3;
+  margin: 1px 0 0 0;
+}
+
+.about-header-right {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.btn-back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background-color: #FFFFFF;
+  color: #1E293B;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  padding: 5px 12px;
+  border-radius: 16px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.btn-back-home:hover {
+  background-color: #0F172A;
+  color: #FFFFFF;
+  border-color: #0F172A;
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------
+   Horizontal Timeline Section (Fit in 1 Screen)
+   -------------------------------------------------------- */
+.timeline-main-container {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 1540px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+/* Six Column Grid for the 6 Milestones */
+.timeline-horizontal-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(10px, 1.2vw, 18px);
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  position: relative;
+}
+
+/* Continuous Horizontal Timeline Bar behind Nodes */
+.timeline-horizontal-axis-line {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 50%;
+  height: 3px;
+  transform: translateY(-50%);
+  background-color: #CBD5E1;
+  border-radius: 3px;
+  z-index: 1;
+  transition: background-color 0.4s ease;
+}
+
+.timeline-axis-line-colored {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #F97316 0%,
+    #F97316 22.5%,
+    #06B6D4 23.7%,
+    #06B6D4 40.4%,
+    #2563EB 41.6%,
+    #2563EB 58.4%,
+    #EC4899 59.6%,
+    #EC4899 76.3%,
+    #8B5CF6 77.5%,
+    #8B5CF6 94.3%,
+    #84CC16 95.5%,
+    #84CC16 100%
+  );
+  border-radius: inherit;
+  clip-path: inset(0 calc(100% - var(--road-progress, 0%)) 0 0 round 3px);
+  -webkit-clip-path: inset(0 calc(100% - var(--road-progress, 0%)) 0 0 round 3px);
+  transition: clip-path 750ms cubic-bezier(0.22, 1, 0.36, 1),
+              -webkit-clip-path 750ms cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 0.95;
+  box-shadow: 0 0 10px var(--road-active-color, rgba(249, 115, 22, 0.4));
+}
+
+/* Animated traveling energy spark at the leading edge of the road */
+.timeline-road-head-glow {
+  position: absolute;
+  top: 50%;
+  left: var(--road-progress, 0%);
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #FFFFFF;
+  border: 2px solid var(--road-active-color, #F97316);
+  box-shadow: 0 0 10px var(--road-active-color, #F97316),
+              0 0 18px var(--road-active-color, #F97316);
+  opacity: var(--road-glow-opacity, 0);
+  pointer-events: none;
+  z-index: 2;
+  transition: left 750ms cubic-bezier(0.22, 1, 0.36, 1),
+              opacity 300ms ease,
+              border-color 400ms ease,
+              box-shadow 400ms ease;
+}
+
+/* Individual Milestone Column (Vertical Flex) */
+.timeline-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* Top Zone (Milestones 1, 3, 5 Above Timeline) */
+.timeline-zone-top {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  padding-bottom: 2px;
+}
+
+/* Center Milestone Axis Node */
+.timeline-zone-center {
+  height: clamp(30px, 3.4vh, 38px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* Bottom Zone (Milestones 2, 4, 6 Below Timeline) */
+.timeline-zone-bottom {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  padding-top: 2px;
+}
+
+/* --------------------------------------------------------
+   Circular Milestone Node Badge on the Axis
+   -------------------------------------------------------- */
+.milestone-axis-node {
+  width: clamp(28px, 3.1vh, 36px);
+  height: clamp(28px, 3.1vh, 36px);
+  border-radius: 50%;
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(11px, 1.1vh, 12.5px);
+  font-weight: 800;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 2.5px solid #CBD5E1;
+  cursor: pointer;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 600ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-width 600ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  user-select: none;
+  z-index: 3;
+  outline: none;
+  padding: 0;
+}
+
+.milestone-axis-node:hover {
+  transform: scale(1.08);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+.milestone-axis-node.is-active {
+  transform: scale(1.18);
+  border-width: 3.5px;
+}
+
+/* Vertical Connector Lines */
+.timeline-connector-line {
+  width: 1.5px;
+  background-color: #CBD5E1;
+  transition: background-color 600ms cubic-bezier(0.22, 1, 0.36, 1),
+              width 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  flex-shrink: 0;
+}
+
+.timeline-connector-line.top-connector {
+  height: clamp(8px, 1.2vh, 14px);
+  margin-top: 2px;
+  transform-origin: bottom center;
+}
+
+.timeline-connector-line.bottom-connector {
+  height: clamp(8px, 1.2vh, 14px);
+  margin-bottom: 2px;
+  transform-origin: top center;
+}
+
+.timeline-column:hover .timeline-connector-line,
+.timeline-column.is-active .timeline-connector-line {
+  background-color: currentColor;
+  width: 2px;
+}
+
+/* Connector Line Movement Animations */
+.timeline-connector-line.line-anim-up {
+  animation: lineStretchUp 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.timeline-connector-line.line-anim-down {
+  animation: lineStretchDown 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes lineStretchUp {
+  0% { transform: scaleY(1); }
+  38% { transform: scaleY(1.35); }
+  100% { transform: scaleY(1); }
+}
+
+@keyframes lineStretchDown {
+  0% { transform: scaleY(1); }
+  38% { transform: scaleY(1.35); }
+  100% { transform: scaleY(1); }
+}
+
+/* --------------------------------------------------------
+   Information Content Blocks (Clean Minimalist Cards)
+   -------------------------------------------------------- */
+.timeline-card-electric-border {
+  width: 100%;
+  height: clamp(202px, 25.5vh, 226px);
+  display: flex;
+  flex-direction: column;
+}
+
+.timeline-content-card {
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: clamp(8px, 1.1vh, 12px) clamp(10px, 0.85vw, 13px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  transition: transform 600ms cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 600ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 600ms cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+  will-change: transform, opacity, box-shadow;
+  overflow: hidden;
+}
+
+.timeline-content-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+}
+
+.timeline-content-card.is-active {
+  border-color: currentColor;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* --------------------------------------------------------
+   Click-Based Alternating Card Movement Animations
+   Duration: 600ms (500–700ms setting)
+   Easing: cubic-bezier(0.22, 1, 0.36, 1)
+   -------------------------------------------------------- */
+.timeline-content-card.card-anim-up {
+  animation: cardAnimateUp 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.timeline-content-card.card-anim-down {
+  animation: cardAnimateDown 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.timeline-card-electric-border.card-anim-up {
+  animation: cardAnimateUp 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.timeline-card-electric-border.card-anim-down {
+  animation: cardAnimateDown 600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Upward Animation: Milestones 01, 03, 05 (Move upward then settle) */
+@keyframes cardAnimateUp {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  38% {
+    transform: translateY(-14px);
+    opacity: 0.94;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  }
+  75% {
+    transform: translateY(-2px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  }
+}
+
+/* Downward Animation: Milestones 02, 04, 06 (Move downward then settle) */
+@keyframes cardAnimateDown {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  38% {
+    transform: translateY(14px);
+    opacity: 0.94;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  }
+  75% {
+    transform: translateY(2px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+  }
+}
+
+/* Card Header */
+.card-header-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: clamp(3px, 0.5vh, 5px);
+  flex-shrink: 0;
+}
+
+.card-icon-wrap {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.timeline-content-card:hover .card-icon-wrap,
+.timeline-content-card.is-active .card-icon-wrap {
+  transform: scale(1.06);
+}
+
+.card-step-badge {
+  font-size: clamp(9px, 0.7vw, 10px);
+  font-weight: 750;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.card-main-title {
+  font-size: clamp(12.5px, 0.9vw, 14px);
+  font-weight: 750;
+  color: #0F172A;
+  margin: 0 0 2px 0;
+  line-height: 1.25;
+  flex-shrink: 0;
+}
+
+.card-institution-text {
+  font-size: clamp(10px, 0.72vw, 11px);
+  font-weight: 600;
+  color: #475569;
+  margin: 0 0 3px 0;
+  line-height: 1.25;
+  flex-shrink: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-metric-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: clamp(9px, 0.68vw, 10px);
+  font-weight: 750;
+  padding: 2px 7px;
+  border-radius: 5px;
+  width: fit-content;
+  margin-bottom: clamp(3px, 0.5vh, 5px);
+  flex-shrink: 0;
+}
+
+.card-desc-text {
+  font-size: clamp(9.5px, 0.7vw, 10.5px);
+  color: #64748B;
+  line-height: 1.35;
+  margin: 0;
+  flex-shrink: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Skill Tags */
+.card-tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.card-tag-pill {
+  font-size: clamp(8.5px, 0.62vw, 9.5px);
+  font-weight: 600;
+  padding: 1.5px 6px;
+  border-radius: 4px;
+  background-color: #F1F5F9;
+  color: #475569;
+}
+
+/* Milestone 04: Explore Skills Clickable Callout */
+.card-explore-skills-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin-top: 4px;
+  background: rgba(236, 72, 153, 0.1);
+  border: 1px solid rgba(236, 72, 153, 0.35);
+  color: #DB2777;
+  font-size: clamp(8.5px, 0.62vw, 9.5px);
+  font-weight: 750;
+  padding: 2.5px 7px;
+  border-radius: 6px;
+  letter-spacing: 0.2px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.timeline-content-card:hover .card-explore-skills-badge {
+  background: #EC4899;
+  color: #FFFFFF;
+  border-color: #EC4899;
+  box-shadow: 0 3px 10px rgba(236, 72, 153, 0.35);
+}
+
+.explore-arrow-icon {
+  transition: transform 0.2s ease;
+}
+
+.timeline-content-card:hover .explore-arrow-icon {
+  transform: translate(1px, -1px);
+}
+
+/* --------------------------------------------------------
+   Segment Accent Colors (Orange, Cyan, Blue, Pink, Purple, Lime Green)
+   -------------------------------------------------------- */
+
+/* 1. Orange (Milestone 01) */
+.accent-orange .milestone-axis-node {
+  border-color: #F97316;
+  color: #F97316;
+}
+.accent-orange .milestone-axis-node.is-active {
+  box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.22), 0 4px 14px rgba(249, 115, 22, 0.3);
+}
+.accent-orange .card-icon-wrap { background-color: #FFF7ED; color: #EA580C; }
+.accent-orange .card-step-badge { background-color: #FFF7ED; color: #EA580C; }
+.accent-orange .card-metric-badge { background-color: #FFF7ED; color: #C2410C; border: 1px solid #FFEDD5; }
+.accent-orange.timeline-column { color: #EA580C; }
+
+/* 2. Cyan (Milestone 02) */
+.accent-cyan .milestone-axis-node {
+  border-color: #06B6D4;
+  color: #06B6D4;
+}
+.accent-cyan .milestone-axis-node.is-active {
+  box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.22), 0 4px 14px rgba(6, 182, 212, 0.3);
+}
+.accent-cyan .card-icon-wrap { background-color: #ECFEFF; color: #0891B2; }
+.accent-cyan .card-step-badge { background-color: #ECFEFF; color: #0891B2; }
+.accent-cyan .card-metric-badge { background-color: #ECFEFF; color: #0E7490; border: 1px solid #CFFAFE; }
+.accent-cyan.timeline-column { color: #0891B2; }
+
+/* 3. Blue (Milestone 03) */
+.accent-blue .milestone-axis-node {
+  border-color: #2563EB;
+  color: #2563EB;
+}
+.accent-blue .milestone-axis-node.is-active {
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.22), 0 4px 14px rgba(37, 99, 235, 0.3);
+}
+.accent-blue .card-icon-wrap { background-color: #EFF6FF; color: #2563EB; }
+.accent-blue .card-step-badge { background-color: #EFF6FF; color: #2563EB; }
+.accent-blue .card-metric-badge { background-color: #EFF6FF; color: #1D4ED8; border: 1px solid #DBEAFE; }
+.accent-blue.timeline-column { color: #2563EB; }
+
+/* 4. Pink (Milestone 04) */
+.accent-pink .milestone-axis-node {
+  border-color: #EC4899;
+  color: #EC4899;
+}
+.accent-pink .milestone-axis-node.is-active {
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.22), 0 4px 14px rgba(236, 72, 153, 0.3);
+}
+.accent-pink .card-icon-wrap { background-color: #FDF2F8; color: #DB2777; }
+.accent-pink .card-step-badge { background-color: #FDF2F8; color: #DB2777; }
+.accent-pink .card-metric-badge { background-color: #FDF2F8; color: #BE185D; border: 1px solid #FCE7F3; }
+.accent-pink.timeline-column { color: #DB2777; }
+
+/* 5. Purple (Milestone 05) */
+.accent-purple .milestone-axis-node {
+  border-color: #8B5CF6;
+  color: #8B5CF6;
+}
+.accent-purple .milestone-axis-node.is-active {
+  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.22), 0 4px 14px rgba(139, 92, 246, 0.3);
+}
+.accent-purple .card-icon-wrap { background-color: #F5F3FF; color: #7C3AED; }
+.accent-purple .card-step-badge { background-color: #F5F3FF; color: #7C3AED; }
+.accent-purple .card-metric-badge { background-color: #F5F3FF; color: #6D28D9; border: 1px solid #EDE9FE; }
+.accent-purple.timeline-column { color: #7C3AED; }
+
+/* 6. Lime Green (Milestone 06) */
+.accent-lime .milestone-axis-node {
+  border-color: #84CC16;
+  color: #65A30D;
+}
+.accent-lime .milestone-axis-node.is-active {
+  box-shadow: 0 0 0 4px rgba(132, 204, 22, 0.22), 0 4px 14px rgba(132, 204, 22, 0.3);
+}
+.accent-lime .card-icon-wrap { background-color: #F7FEE7; color: #65A30D; }
+.accent-lime .card-step-badge { background-color: #F7FEE7; color: #65A30D; }
+.accent-lime .card-metric-badge { background-color: #F7FEE7; color: #4D7C0F; border: 1px solid #ECFCCB; }
+.accent-lime.timeline-column { color: #65A30D; }
+
+/* --------------------------------------------------------
+   Responsive Behavior for Tablet & Mobile (< 1024px)
+   -------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .about-page-viewport {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto; /* Allow normal scrolling on mobile devices */
+    padding: 16px 20px 32px;
+  }
+
+  .about-top-bar {
+    margin-bottom: 24px;
+  }
+
+  .about-header-right {
+    position: static;
+    transform: none;
+    margin-top: 10px;
+  }
+
+  .timeline-horizontal-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .timeline-horizontal-axis-line {
+    display: none;
+  }
+
+  .timeline-column {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 16px;
+    height: auto;
+  }
+
+  .timeline-zone-top,
+  .timeline-zone-bottom {
+    display: none;
+  }
+
+  /* Mobile Content Display */
+  .mobile-card-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .mobile-card-container .timeline-content-card {
+    height: auto;
+  }
+
+  .timeline-zone-center {
+    height: auto;
+    width: auto;
+    flex-shrink: 0;
+  }
+
+  .milestone-axis-node {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Hide mobile container on desktop */
+@media (min-width: 1024px) {
+  .mobile-card-container {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------
+   Accessibility: prefers-reduced-motion
+   -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .timeline-content-card.card-anim-up,
+  .timeline-content-card.card-anim-down,
+  .timeline-card-electric-border.card-anim-up,
+  .timeline-card-electric-border.card-anim-down,
+  .timeline-connector-line.line-anim-up,
+  .timeline-connector-line.line-anim-down,
+  .milestone-axis-node {
+    animation: none !important;
+    transition: none !important;
+  }
+}

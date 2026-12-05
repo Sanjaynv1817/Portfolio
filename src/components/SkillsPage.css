@@ -1,0 +1,420 @@
+/* ========================================================
+   Pinned Technical Toolkit (Sticky-Note Skills Section)
+   Pinterest-Inspired Creative Physical Pinboard Aesthetic
+   Exact Original Card Size — Perfect Viewport Fit (Zero Scroll)
+   ======================================================== */
+
+.skills-page-viewport {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  background-color: var(--bg-cream, #F5F3EF);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  padding-bottom: 0;
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------
+   Top Editorial Navigation Header
+   -------------------------------------------------------- */
+.skills-top-bar {
+  width: 100%;
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: clamp(8px, 1.6vh, 20px) clamp(24px, 5.5vw, 80px) clamp(4px, 0.8vh, 10px);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  z-index: 25;
+  flex-shrink: 0;
+}
+
+.skills-header-centered {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 720px;
+  width: 100%;
+}
+
+.skills-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #111111;
+  background: rgba(255, 191, 0, 0.22);
+  border: 1px solid rgba(255, 191, 0, 0.45);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.skills-main-heading {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif);
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 800;
+  color: #111111;
+  letter-spacing: -0.8px;
+  margin: 0 0 6px 0;
+  line-height: 1.1;
+}
+
+.skills-sub-heading {
+  font-size: clamp(12.5px, 0.95vw, 14.5px);
+  color: var(--text-muted, #7A756D);
+  max-width: 620px;
+  line-height: 1.45;
+  margin: 0;
+}
+
+.skills-header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Return Home / Back to Journey Button */
+.btn-back-home {
+  font-size: clamp(11px, 0.8vw, 12.5px);
+  font-weight: 700;
+  padding: 8px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #ffffff;
+  background-color: #111111;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-back-home:hover {
+  background-color: #000000;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+}
+
+/* --------------------------------------------------------
+   Main Pinboard Stage & Background Decorations
+   -------------------------------------------------------- */
+.skills-pinboard-container {
+  width: 100%;
+  max-width: 1540px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 60px) clamp(10px, 2vh, 22px);
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  transform: scale(var(--board-scale, 1));
+  transform-origin: center center;
+  transition: transform 0.2s ease;
+}
+
+/* Architectural Cork/Paper Micro-Grain Texture Overlay */
+.pinboard-mesh-texture {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(0, 0, 0, 0.04) 1px, transparent 1px);
+  background-size: 24px 24px;
+  opacity: 0.65;
+  z-index: 1;
+}
+
+/* Organic Dotted Connecting Trail SVG */
+.pinboard-trail-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+  overflow: visible;
+}
+
+.pinboard-trail-path {
+  animation: trailDashFlow 16s linear infinite;
+}
+
+@keyframes trailDashFlow {
+  to {
+    stroke-dashoffset: -56;
+  }
+}
+
+/* --------------------------------------------------------
+   Sticky-Notes Grid — Exact Original Proportions
+   -------------------------------------------------------- */
+.skills-sticky-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(14px, 2.2vh, 24px) clamp(16px, 1.8vw, 28px);
+  width: 100%;
+  position: relative;
+  z-index: 5;
+  padding: 8px 6px 12px;
+  align-content: center;
+  box-sizing: border-box;
+}
+
+/* --------------------------------------------------------
+   Individual Sticky-Note Card (Exact Original Sizing)
+   -------------------------------------------------------- */
+.sticky-note-card {
+  background-color: var(--card-bg, #FFF0C7);
+  border: 1px solid var(--card-border, rgba(0, 0, 0, 0.08));
+  border-radius: 20px;
+  padding: 22px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transform: rotate(var(--card-rotation, 0deg));
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.04),
+    0 10px 20px -3px rgba(0, 0, 0, 0.07),
+    0 1px 2px 0 rgba(0, 0, 0, 0.03);
+  transition:
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease;
+  animation: cardFloating var(--float-duration, 4s) ease-in-out infinite alternate;
+  will-change: transform, box-shadow;
+  min-height: 236px;
+  box-sizing: border-box;
+}
+
+/* Subtle independent breathing float motion */
+@keyframes cardFloating {
+  0% {
+    transform: rotate(var(--card-rotation, 0deg)) translateY(0px);
+  }
+  100% {
+    transform: rotate(var(--card-rotation, 0deg)) translateY(-6px);
+  }
+}
+
+/* Hover Elevation & Interaction */
+.sticky-note-card:hover,
+.sticky-note-card.is-card-hovered {
+  animation-play-state: paused;
+  transform: translateY(-9px) scale(1.025) rotate(0deg) !important;
+  box-shadow:
+    0 20px 35px -8px rgba(0, 0, 0, 0.12),
+    0 8px 16px -4px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(0, 0, 0, 0.06);
+  z-index: 15;
+}
+
+/* --------------------------------------------------------
+   3D Pushpin & Hover Wobble
+   -------------------------------------------------------- */
+.card-pin-wrapper {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  pointer-events: none;
+  transition: transform 0.25s ease;
+}
+
+.pushpin-anchor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pushpin-svg {
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.18));
+  overflow: visible;
+  transition: transform 0.25s ease;
+}
+
+.sticky-note-card:hover .pushpin-svg {
+  animation: pinGentleWobble 0.6s ease-in-out;
+}
+
+@keyframes pinGentleWobble {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-8deg); }
+  75% { transform: rotate(7deg); }
+}
+
+/* --------------------------------------------------------
+   Card Content: Typography & Layout (Exact Original Sizes)
+   -------------------------------------------------------- */
+.card-top-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.card-large-number {
+  font-family: var(--font-display, 'Playfair Display', Georgia, serif);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--card-num-color, #111111);
+  letter-spacing: -1px;
+}
+
+.card-category-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--card-accent, #111111);
+  opacity: 0.6;
+}
+
+.card-category-title {
+  font-size: 13.5px;
+  font-weight: 850;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: #111111;
+  margin: 0 0 12px 0;
+  line-height: 1.25;
+}
+
+/* Technology Badges Matrix */
+.card-tech-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.tech-logo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 8px;
+  padding: 4px 8px;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: default;
+}
+
+.tech-logo-pill:hover {
+  background: #FFFFFF;
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  border-color: var(--pill-hover-accent, rgba(0, 0, 0, 0.2));
+}
+
+.tech-logo-svg {
+  flex-shrink: 0;
+  display: block;
+}
+
+.tech-logo-name {
+  font-size: 10.5px;
+  font-weight: 750;
+  color: #1F2937;
+  letter-spacing: 0.1px;
+  white-space: nowrap;
+}
+
+/* Card Description */
+.card-description-text {
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #374151;
+  margin: auto 0 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(0, 0, 0, 0.12);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Subtle corner curl shadow for realistic paper feel */
+.card-paper-curl-shadow {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  background: radial-gradient(circle at bottom right, rgba(0, 0, 0, 0.05) 0%, transparent 70%);
+  border-bottom-right-radius: 20px;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------
+   Responsive Behavior (Tablets and Mobile Phones)
+   -------------------------------------------------------- */
+@media (max-width: 1024px) {
+  .landing-viewport.skills-page-active {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    height: auto !important;
+    min-height: 100vh !important;
+  }
+
+  .skills-page-viewport {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: visible;
+    padding-bottom: 50px;
+  }
+
+  .skills-pinboard-container {
+    overflow: visible;
+    height: auto;
+    transform: none !important;
+  }
+
+  .skills-sticky-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px 18px;
+    height: auto;
+  }
+
+  .sticky-note-card {
+    height: auto;
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 560px) {
+  .skills-sticky-grid {
+    grid-template-columns: 1fr;
+    gap: 32px 14px;
+  }
+}
+
+/* --------------------------------------------------------
+   Accessibility: Reduced Motion
+   -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .sticky-note-card {
+    animation: none !important;
+    transform: none !important;
+  }
+  .pinboard-trail-path {
+    animation: none !important;
+  }
+}

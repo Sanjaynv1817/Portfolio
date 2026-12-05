@@ -1,0 +1,551 @@
+/* ==========================================================================
+   Project Detail Page — Unscrollable Single Page Roadmap Presentation
+   Exact Replica Concept from Pinterest Reference (Roadmap Development Phases)
+   ========================================================================== */
+
+.pslide-viewport {
+  width: 100%;
+  height: 100vh;
+  max-height: 100vh;
+  overflow: hidden;
+  background-color: #F8FAFC;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   TOP HEADER BAR
+   -------------------------------------------------------------------------- */
+.pslide-header {
+  height: 56px;
+  flex-shrink: 0;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #FFFFFF;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.02);
+  z-index: 20;
+}
+
+.pslide-header-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.pslide-btn-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+
+.back-arrow-icon {
+  flex-shrink: 0;
+}
+
+/* Project Selection Tabs */
+.pslide-project-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pslide-proj-pill {
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  background: #F8FAFC;
+  border-radius: 12px;
+  padding: 4px 10px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #64748B;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.2s ease;
+}
+
+.pslide-proj-pill .pill-num {
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #D97706;
+}
+
+.pslide-proj-pill:hover {
+  background: #FFFFFF;
+  color: #0F172A;
+  border-color: rgba(15, 23, 42, 0.2);
+}
+
+.pslide-proj-pill.active {
+  background: #0F172A;
+  color: #FAF8F5;
+  border-color: #0F172A;
+}
+
+.pslide-proj-pill.active .pill-num {
+  color: #FBBF24;
+}
+
+/* Right Group: Mode Toggle & GitHub */
+.pslide-header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pslide-mode-toggle-group {
+  display: flex;
+  align-items: center;
+  background: #F1F5F9;
+  border-radius: 12px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.pslide-mode-btn {
+  border: none;
+  background: transparent;
+  padding: 4px 10px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748B;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pslide-mode-btn.active {
+  background: #FFFFFF;
+  color: #0F172A;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+}
+
+.pslide-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #1E293B;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.pslide-link-btn:hover {
+  background: #FFFFFF;
+  border-color: #D97706;
+  color: #D97706;
+}
+
+/* --------------------------------------------------------------------------
+   MAIN STAGE CONTAINER
+   -------------------------------------------------------------------------- */
+.pslide-stage-container {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 14px 44px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* --------------------------------------------------------------------------
+   ROADMAP SLIDE VIEW (Direct Pinterest Replication)
+   -------------------------------------------------------------------------- */
+.pslide-roadmap-stage {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Slide Header matching Pinterest typography */
+.pslide-title-group {
+  margin-bottom: 24px;
+}
+
+.pslide-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.pslide-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #0F172A;
+  color: #FFFFFF;
+  padding: 3px 9px;
+  border-radius: 10px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pslide-status-badge.prize-badge {
+  background: linear-gradient(135deg, #78350F 0%, #B45309 60%, #D97706 100%);
+  color: #FFFBEB;
+}
+
+.trophy-gold {
+  color: #FCD34D;
+}
+
+.pslide-category-text {
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748B;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.pslide-verified-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #059669;
+  background: #ECFDF5;
+  padding: 2px 8px;
+  border-radius: 8px;
+}
+
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10B981;
+}
+
+.pslide-main-title {
+  font-size: clamp(26px, 2.6vw, 36px);
+  font-weight: 800;
+  color: #0F2A4A;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.pslide-subtitle {
+  font-size: clamp(13px, 1.2vw, 15px);
+  color: #64748B;
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* Canvas Wrapper with S-Curved Line */
+.pslide-canvas-wrapper {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  margin-top: 10px;
+}
+
+.pslide-roadmap-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* 3 Milestone Stations */
+.pslide-stations-track {
+  position: absolute;
+  inset: 0;
+}
+
+.pslide-station-node {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+}
+
+/* Rounded Icon Pin directly on the curve (matching Pinterest pin) */
+.pslide-pin-badge {
+  width: 48px;
+  height: 48px;
+  background: #FFFFFF;
+  border-radius: 16px;
+  border: 2.5px solid #3B82F6;
+  box-shadow: 0 8px 20px rgba(59, 130, 246, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 10;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.pslide-station-node:hover .pslide-pin-badge {
+  transform: scale(1.1);
+  box-shadow: 0 12px 28px rgba(59, 130, 246, 0.35);
+}
+
+.pslide-pin-icon {
+  color: #1E293B;
+}
+
+/* Phase Cards Positioned Above or Below Node */
+.pslide-phase-card {
+  position: absolute;
+  width: 320px;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-radius: 18px;
+  padding: 16px 20px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+  transition: all 0.25s ease;
+  z-index: 12;
+}
+
+.pslide-station-node:hover .pslide-phase-card {
+  border-color: #3B82F6;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, 0.1);
+  transform: translateY(-2px);
+}
+
+/* Alignment for cards positioned above the curve */
+.pslide-phase-card.card-above {
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.pslide-station-node:hover .pslide-phase-card.card-above {
+  transform: translateX(-50%) translateY(-4px);
+}
+
+/* Alignment for cards positioned below the curve */
+.pslide-phase-card.card-below {
+  top: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.pslide-station-node:hover .pslide-phase-card.card-below {
+  transform: translateX(-50%) translateY(4px);
+}
+
+/* Card Content Typography */
+.phase-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.phase-num-chip {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.phase-tech-chip {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #64748B;
+  font-family: monospace;
+}
+
+.phase-card-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0F2A4A;
+  margin: 0 0 6px 0;
+  line-height: 1.3;
+}
+
+.phase-card-desc {
+  font-size: 12px;
+  line-height: 1.55;
+  color: #475569;
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   VIEW MODE 2: LIVE APP PREVIEW STAGE
+   -------------------------------------------------------------------------- */
+.pslide-preview-stage {
+  width: 100%;
+  max-width: 1100px;
+  height: 480px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pslide-preview-window {
+  width: 100%;
+  height: 100%;
+  background: #FFFFFF;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   BOTTOM FOOTER BAR
+   -------------------------------------------------------------------------- */
+.pslide-footer {
+  height: 52px;
+  flex-shrink: 0;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #FFFFFF;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  z-index: 20;
+}
+
+.pslide-footer-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-tech-label {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #94A3B8;
+}
+
+.footer-tech-badges {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footer-tech-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #F8FAFC;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  padding: 3px 9px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #334155;
+}
+
+.pslide-footer-right {
+  display: flex;
+  align-items: center;
+}
+
+.pslide-nav-controls {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.pslide-nav-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background: #F8FAFC;
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #334155;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pslide-nav-arrow:hover {
+  background: #0F172A;
+  color: #FAF8F5;
+  border-color: #0F172A;
+}
+
+.pslide-page-indicator {
+  font-size: 12px;
+  font-weight: 700;
+  color: #64748B;
+  font-family: 'Plus Jakarta Sans', monospace;
+}
+
+/* --------------------------------------------------------------------------
+   RESPONSIVE SCALING FOR COMPACT SCREENS (1366x768 & LAPTOPS)
+   -------------------------------------------------------------------------- */
+@media (max-height: 800px) {
+  .pslide-title-group {
+    margin-bottom: 12px;
+  }
+  .pslide-main-title {
+    font-size: 24px;
+  }
+  .pslide-subtitle {
+    font-size: 12.5px;
+  }
+  .pslide-canvas-wrapper {
+    height: 310px;
+  }
+  .pslide-phase-card {
+    width: 290px;
+    padding: 12px 16px;
+  }
+  .phase-card-title {
+    font-size: 13.5px;
+    margin-bottom: 4px;
+  }
+  .phase-card-desc {
+    font-size: 11px;
+    line-height: 1.45;
+  }
+  .pslide-pin-badge {
+    width: 42px;
+    height: 42px;
+  }
+  .pslide-preview-stage {
+    height: 400px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .pslide-project-tabs {
+    display: none;
+  }
+  .footer-tech-badges {
+    display: none;
+  }
+}
